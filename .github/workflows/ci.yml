@@ -1,0 +1,104 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.8', '3.9', '3.10', '3.11']
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ matrix.python-version }}
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install flake8 black nbconvert
+    
+    - name: Check code style with flake8
+      run: |
+        # Check notebooks for Python syntax issues
+        for notebook in *.ipynb; do
+          jupyter nbconvert --to script "$notebook" --stdout | flake8 - --count --select=E9,F63,F7,F82 --show-source --statistics
+        done
+    
+    - name: Verify notebook structure
+      run: |
+        python -c "
+        import json
+        for notebook in ['Image Classification with PyTorch - CIFAR-10 Dataset.ipynb', 'Image Classification with PyTorch - CIFAR-10 Dataset - Sequential vs CNN.ipynb']:
+            with open(notebook) as f:
+                nb = json.load(f)
+                assert 'cells' in nb, f'{notebook} missing cells'
+                print(f'✓ {notebook} has valid structure')
+        "
+    
+    - name: Check dependencies
+      run: |
+        python -c "
+        import torch
+        import torchvision
+        import numpy
+        import matplotlib
+        import seaborn
+        import sklearn
+        print('✓ All core dependencies available')
+        print(f'PyTorch version: {torch.__version__}')
+        "
+    
+    - name: Check README and documentation
+      run: |
+        [ -f README.md ] && echo "✓ README.md exists" || exit 1
+        [ -f requirements.txt ] && echo "✓ requirements.txt exists" || exit 1
+        [ -f LICENSE ] && echo "✓ LICENSE exists" || exit 1
+        [ -f .gitignore ] && echo "✓ .gitignore exists" || exit 1
+        [ -f .github/copilot-instructions.md ] && echo "✓ copilot-instructions.md exists" || exit 1
+
+  notebook-check:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install nbformat
+    
+    - name: Validate notebook format
+      run: |
+        python -c "
+        import json
+        notebooks = [
+            'Image Classification with PyTorch - CIFAR-10 Dataset.ipynb',
+            'Image Classification with PyTorch - CIFAR-10 Dataset - Sequential vs CNN.ipynb'
+        ]
+        for nb in notebooks:
+            with open(nb) as f:
+                nb_obj = json.load(f)
+                cells = nb_obj.get('cells', [])
+                print(f'{nb}: {len(cells)} cells')
+                has_markdown = any(c['cell_type'] == 'markdown' for c in cells)
+                has_code = any(c['cell_type'] == 'code' for c in cells)
+                assert has_markdown, f'{nb} missing markdown cells'
+                assert has_code, f'{nb} missing code cells'
+                print(f'  ✓ Contains both markdown and code cells')
+        "

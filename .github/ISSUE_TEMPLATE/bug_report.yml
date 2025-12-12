@@ -1,0 +1,78 @@
+name: Bug Report
+description: Report a bug or issue
+title: "[BUG] "
+labels: ["bug"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please provide the information below to help us understand and fix the issue.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Clear description of the bug
+      placeholder: "What happened and what did you expect?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Steps to reproduce the behavior
+      placeholder: |
+        1. Open notebook...
+        2. Run cell...
+        3. See error...
+    validations:
+      required: true
+
+  - type: textarea
+    id: error
+    attributes:
+      label: Error Message or Output
+      description: Full error traceback or output
+      render: python
+      placeholder: "Paste error message here"
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Your system and software versions
+      placeholder: |
+        - OS: (Windows/Mac/Linux)
+        - Python: 3.10
+        - PyTorch: 2.0.0
+        - GPU: Yes/No (if GPU, which model?)
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What should happen instead?
+      placeholder: "The code should..."
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Context
+      description: Any other relevant information
+      placeholder: "Additional information or screenshots"
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I have checked existing issues
+          required: true
+        - label: I have read the README.md
+          required: true
+        - label: I have installed dependencies from requirements.txt
+          required: true

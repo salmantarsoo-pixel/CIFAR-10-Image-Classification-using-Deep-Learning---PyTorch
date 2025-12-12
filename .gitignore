@@ -1,0 +1,123 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# PyCharm
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# PyTorch
+*.pt
+*.pth
+checkpoint*.pth
+best_model*.pth
+
+# Data directories
+data/
+datasets/
+CIFAR-10/
+cifar-10-batches-py/
+*.tar.gz
+*.zip
+
+# Output directories
+outputs/
+results/
+plots/
+figures/
+checkpoints/
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+*.bak
+
+# OS-specific
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# User-specific files
+.history/
+.vscode-server/
+
+# Matplotlib
+*.png
+*.pdf
+*.jpg
+*.jpeg
+*.gif
+
+# Tensorboard
+runs/
+tensorboard_logs/
+
+# Weights & Biases
+wandb/
+
+# Misc
+.cache/
+*.cache
