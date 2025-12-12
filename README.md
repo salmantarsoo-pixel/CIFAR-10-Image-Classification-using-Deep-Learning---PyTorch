@@ -2,7 +2,7 @@
 
 A comprehensive educational project comparing **Sequential Neural Networks** and **Convolutional Neural Networks (CNNs)** for image classification on the CIFAR-10 dataset using PyTorch.
 
-## 📋 Project Overview
+##  Project Overview
 
 This project demonstrates a complete machine learning pipeline including:
 - Data loading and preprocessing (CIFAR-10: 32×32 RGB images, 10 classes)
@@ -11,7 +11,7 @@ This project demonstrates a complete machine learning pipeline including:
 - Model evaluation and visualization
 - Regularization techniques (Dropout, Batch Normalization)
 
-## 🎯 Key Features
+##  Key Features
 
 - **Two Main Notebooks:**
   - `Image Classification with PyTorch - CIFAR-10 Dataset.ipynb` - Sequential NN baseline
@@ -27,7 +27,7 @@ This project demonstrates a complete machine learning pipeline including:
   - Batch normalization for faster convergence
   - Comparative analysis of parameter efficiency
 
-## 🛠️ Installation
+##  Installation
 
 ### Prerequisites
 - Python 3.8+
@@ -52,7 +52,7 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## 📚 Notebooks Overview
+##  Notebooks Overview
 
 ### Notebook 1: Image Classification with PyTorch - CIFAR-10 Dataset.ipynb
 **Purpose:** Sequential NN baseline implementation
@@ -84,7 +84,7 @@ pip install -r requirements.txt
 - Comparative analysis of all architectures
 - Detailed performance metrics and visualizations
 
-## 🚀 Quick Start
+##  Quick Start
 
 1. **Open the notebooks in Jupyter:**
 ```bash
@@ -100,7 +100,7 @@ jupyter notebook
    - Sample predictions with correct/incorrect indicators
    - Classification report with precision, recall, F1-score
 
-## 📊 Key Architecture Details
+##  Key Architecture Details
 
 ### Sequential Network
 ```python
@@ -130,7 +130,7 @@ Input (3×32×32)
   → FC(128→10) [logits]
 ```
 
-## 🔧 Configuration
+##  Configuration
 
 All hyperparameters are centralized at the start of each notebook:
 
@@ -152,7 +152,7 @@ SEED = 42                 # Reproducibility
 - **Train/Test Split:** 50,000 / 10,000 samples
 - **Device:** Automatic GPU/CPU detection
 
-## 📈 Expected Results
+##  Expected Results
 
 | Model | Parameters | Test Accuracy | Training Time |
 |-------|-----------|---------------|---------------|
@@ -163,7 +163,7 @@ SEED = 42                 # Reproducibility
 
 *Times approximate; depends on GPU availability and batch processing speed*
 
-## 🐛 Debugging Tips
+##  Debugging Tips
 
 ### High Initial Loss (~2.3)
 - **Normal behavior** for random initialization with 10 classes
@@ -184,7 +184,7 @@ SEED = 42                 # Reproducibility
 - Use CPU mode (automatically falls back)
 - Reduce model layer sizes
 
-## 📚 Key Concepts
+##  Key Concepts
 
 ### Device Management Pattern
 ```python
@@ -211,7 +211,7 @@ with torch.no_grad():            # No gradient calculation
     loss = criterion(outputs, targets)
 ```
 
-## 📋 Project Structure
+##  Project Structure
 
 ```
 CIFAR-10-Image-Classification/
@@ -237,7 +237,7 @@ CIFAR-10-Image-Classification/
 └── Image Classification with PyTorch - CIFAR-10 Dataset - Sequential vs CNN.ipynb
 ```
 
-## 🔗 Dependencies
+##  Dependencies
 
 See `requirements.txt` for complete list:
 - **torch**: Deep learning framework
@@ -247,14 +247,14 @@ See `requirements.txt` for complete list:
 - **seaborn**: Statistical visualization
 - **scikit-learn**: Machine learning utilities
 
-## 💡 Use Cases
+##  Use Cases
 
 - **Learning:** Understanding neural network architectures and training
 - **Comparison:** Evaluating Sequential vs CNN performance
 - **Experimentation:** Testing regularization techniques
 - **Reference:** Template for other image classification projects
 
-## 🤝 Contributing
+## Contributing
 
 This is an educational project. We welcome contributions! Please see [CONTRIBUTING.md](docs/guides/CONTRIBUTING.md) for guidelines on:
 - Reporting bugs
@@ -262,7 +262,7 @@ This is an educational project. We welcome contributions! Please see [CONTRIBUTI
 - Submitting pull requests
 - Code style guidelines
 
-## 📚 Documentation
+##  Documentation
 
 Complete documentation is available in the `docs/` folder:
 - [Getting Started](GETTING_STARTED.md) - Quick start guide
@@ -273,28 +273,21 @@ Complete documentation is available in the `docs/` folder:
 - [GitHub Upload](docs/guides/GITHUB_UPLOAD.md) - Steps to upload to GitHub
 - [Security Policy](docs/guides/SECURITY.md) - Security guidelines
 
-## 📄 License
+##  License
 
 This project is licensed under the MIT License - see [LICENSE](LICENSE) file for details.
 
-## ✍️ Author
+##  Author
 
 **Salman Tarsoo**
 - GitHub: [@salmantarsoo-pixel](https://github.com/salmantarsoo-pixel)
 - Email: salman.tarsoo@gmail.com
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - CIFAR-10 dataset creators
 - PyTorch documentation and community
 - Educational resources on deep learning
-
-## 📞 Support
-
-For questions or issues:
-1. Check the notebooks' "Expected Output" sections
-2. Review the debugging tips section
-3. Open an issue on GitHub
 
 ---
 
